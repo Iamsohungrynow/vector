@@ -152,7 +152,7 @@ One `Advance` takes any number of signers, of any schemes:
 
 ```
 accounts: [vector_1, ..., vector_n, instructions_sysvar]
-data:     [0, next_key_1 || sig_1 || ... || next_key_n || sig_n]
+data:     [0, valid_until(u64), next_key_1 || sig_1 || ... || next_key_n || sig_n]
 ```
 
 Any vector may be followed by one of its [nonce accounts](#nonce-accounts); its signature is then over `SHA256(that account's nonce || the vector's nonce)`, and only the nonce account moves.
